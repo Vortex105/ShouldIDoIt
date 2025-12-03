@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Should I Do It?</title>
+<style>
+  body {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #f0f8ff;
+    text-align: center;
+  }
+
+  h1 {
+    font-size: 2.5rem;
+    margin-bottom: 50px;
+  }
+
+  #tapButton {
+    padding: 30px 60px;
+    font-size: 2rem;
+    border: none;
+    border-radius: 15px;
+    background: #4caf50;
+    color: white;
+    cursor: pointer;
+    transition: transform 0.1s ease;
+  }
+
+  #tapButton:active {
+    transform: scale(0.95);
+  }
+
+  #answerBox {
+    margin-top: 60px;
+    font-size: 2rem;
+    font-weight: bold;
+  }
+</style>
+</head>
+<body>
+
+<h1>SHOULD I DO IT?</h1>
+<button id="tapButton">TAP ME</button>
+<div id="answerBox"></div>
+
+<script>
+  const answers = [
+    { text: "✅ Yes. Do it now.", color: "green" },
+    { text: "⏸ Not now. Chill.", color: "orange" },
+    { text: "❌ No. That’s a bad idea.", color: "red" }
+  ];
+
+  const tapButton = document.getElementById("tapButton");
+  const answerBox = document.getElementById("answerBox");
+
+  tapButton.addEventListener("click", () => {
+    const randomIndex = Math.floor(Math.random() * answers.length);
+    const result = answers[randomIndex];
+    answerBox.innerText = result.text;
+    answerBox.style.color = result.color;
+  });
+
+  // Optional: shake phone to get a new answer
+  if (window.DeviceMotionEvent) {
+    window.addEventListener('devicemotion', event => {
+      const acc = event.accelerationIncludingGravity;
+      if (acc.x**2 + acc.y**2 + acc.z**2 > 200) { // rough shake detection
+        const randomIndex = Math.floor(Math.random() * answers.length);
+        const result = answers[randomIndex];
+        answerBox.innerText = result.text;
+        answerBox.style.color = result.color;
+      }
+    });
+  }
+</script>
+
+</body>
+</html>
